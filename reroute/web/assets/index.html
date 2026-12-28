@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReRoute · Journey recovery</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script defer src="/assets/ui.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="/"
+          ><svg viewBox="0 0 42 42" width="36" aria-hidden="true">
+            <rect width="42" height="42" rx="13" fill="#115d54" />
+            <path
+              d="M10 29V16q0-5 5-5h12q5 0 5 5t-5 5H16l13 10m-1-7 2 8-8-1"
+              fill="none"
+              stroke="#ceff9b"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="3"
+            /></svg
+          >ReRoute</a
+        >
+        <nav>
+          <button data-a="home">Recovery</button
+          ><button data-a="history">My trips</button
+          ><button data-a="lab">Evaluation</button>
+        </nav>
+        <span class="sim">Simulation · No tickets issued</span>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1"></main>
+    <footer class="wrap">
+      ReRoute &nbsp; / &nbsp; Academic simulation &nbsp; · &nbsp; Fictional
+      schedules, fares and inventory
+    </footer>
+    <dialog id="modal"></dialog>
+    <div id="busy" role="status" hidden>
+      <div>
+        <i></i><b id="message"></b>
+        <p>Keeping your trip state on this device.</p>
+      </div>
+    </div>
+    <div id="error" role="alert" hidden></div>
+  </body>
+</html>

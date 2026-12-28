@@ -1,0 +1,20 @@
+name: ReRoute
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run ruff format --check . && uv run ruff check .
+      - run: uv run pytest -q --cov=reroute --cov-fail-under=90
+      - run: uv run python -m evals.langsmith_local
+      - run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+          .venv/bin/python -m uvicorn reroute.web.app:app --port 8765 &
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8765/ >/dev/null
+          node tests/browser.cjs

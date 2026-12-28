@@ -1,0 +1,20 @@
+.venv/
+.uv-cache/
+.env
+*.sqlite*
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.runtime/
+.coverage
+.DS_Store
+node_modules/
+
+# Local recording materials and presentation notes
+/docs/demo-cards.html
+/docs/demo-results.html
+/docs/demo.md
+/docs/assignment.md
+/docs/architecture.md
+/docs/report.md
+/docs/CODEX_HANDOFF.md

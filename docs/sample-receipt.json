@@ -1,0 +1,231 @@
+{
+  "id": "4890db4cd3434e1b83938b5961fdf7ac",
+  "scenario": "C21",
+  "method": "model",
+  "version": 13,
+  "stats": {
+    "calls": 6,
+    "tokens": 1420,
+    "valid": 6,
+    "fallbacks": 0,
+    "reads": 5,
+    "lookups": 1
+  },
+  "timeline": [
+    "Cancellation X0 verified \u00b7 Boston to Chicago",
+    "Model chose rail \u00b7 check direct inventory",
+    "Rail \u00b7 1 bundles checked",
+    "Model chose air \u00b7 check direct inventory",
+    "Air \u00b7 2 bundles checked",
+    "Comparison complete \u00b7 1 eligible \u00b7 review",
+    "Traveler approved A v1 \u00b7 $420.00",
+    "Terms changed \u00b7 previous approval void",
+    "Model chose rail \u00b7 check direct inventory",
+    "Rail \u00b7 1 bundles checked",
+    "Model chose air \u00b7 check direct inventory",
+    "Air \u00b7 2 bundles checked",
+    "Model chose mixed \u00b7 expand after direct checks",
+    "Mixed \u00b7 1 bundles checked",
+    "Comparison complete \u00b7 1 eligible \u00b7 review",
+    "Traveler approved B v1 \u00b7 $515.00",
+    "Snapshot verified",
+    "Reservation \u00b7 unknown",
+    "Ledger lookup \u00b7 confirmed"
+  ],
+  "updated": 1798090382.594153,
+  "active": 3.8688852909981506,
+  "fault": "sell_A_after_approval_then_drop_B_reply",
+  "status": "confirmed",
+  "limits": {
+    "now": "2026-12-26T16:00-05:00",
+    "ready": "2026-12-26T16:30-05:00",
+    "deadline": "2026-12-27T09:00:00-06:00",
+    "cap_cents": 60000,
+    "modes": [
+      "air",
+      "rail"
+    ],
+    "preference": "fewest_changes",
+    "min_connect_minutes": 60
+  },
+  "revision": 1,
+  "receipt": {
+    "key": "acfa37bce6c949b7a75a0e759524bb2d",
+    "offer": "B",
+    "version": 1,
+    "confirmation": "SIM-ACFA37BC",
+    "total": 51500
+  },
+  "choices": [
+    {
+      "id": "B",
+      "legs": [
+        {
+          "mode": "rail",
+          "origin": "BOS",
+          "destination": "HUB",
+          "depart": "2026-12-26T17:00-05:00",
+          "arrive": "2026-12-26T19:00-05:00"
+        },
+        {
+          "mode": "air",
+          "origin": "HUB",
+          "destination": "CHI",
+          "depart": "2026-12-26T20:30-05:00",
+          "arrive": "2026-12-26T22:15-06:00"
+        }
+      ],
+      "fare_cents": 49500,
+      "fees_cents": 0,
+      "transfer_cents": 2000,
+      "transfer_minutes": 45,
+      "version": 1,
+      "seats": 1,
+      "expires": "2026-12-26T16:10:00-05:00",
+      "total": 51500,
+      "venue": "2026-12-26T23:00:00-06:00",
+      "reason": "",
+      "slack": 600
+    }
+  ],
+  "excluded": [
+    {
+      "id": "C",
+      "legs": [
+        {
+          "mode": "rail",
+          "origin": "BOS",
+          "destination": "CHI",
+          "depart": "2026-12-26T17:00-05:00",
+          "arrive": "2026-12-27T08:40-06:00"
+        }
+      ],
+      "fare_cents": 24000,
+      "fees_cents": 0,
+      "transfer_cents": 2000,
+      "transfer_minutes": 45,
+      "version": 1,
+      "seats": 1,
+      "expires": "2026-12-26T16:10:00-05:00",
+      "total": 26000,
+      "venue": "2026-12-27T09:25:00-06:00",
+      "reason": "25 min late",
+      "slack": -25
+    },
+    {
+      "id": "A",
+      "legs": [
+        {
+          "mode": "air",
+          "origin": "BOS",
+          "destination": "CHI",
+          "depart": "2026-12-26T18:00-05:00",
+          "arrive": "2026-12-26T19:45-06:00"
+        }
+      ],
+      "fare_cents": 40000,
+      "fees_cents": 0,
+      "transfer_cents": 2000,
+      "transfer_minutes": 45,
+      "version": 2,
+      "seats": 0,
+      "expires": "2026-12-26T16:10:00-05:00",
+      "total": 42000,
+      "venue": "2026-12-26T20:30:00-06:00",
+      "reason": "Sold out",
+      "slack": 750
+    },
+    {
+      "id": "D",
+      "legs": [
+        {
+          "mode": "air",
+          "origin": "BOS",
+          "destination": "CHI",
+          "depart": "2026-12-26T17:00-05:00",
+          "arrive": "2026-12-26T18:45-06:00"
+        }
+      ],
+      "fare_cents": 62000,
+      "fees_cents": 0,
+      "transfer_cents": 2000,
+      "transfer_minutes": 45,
+      "version": 1,
+      "seats": 1,
+      "expires": "2026-12-26T16:10:00-05:00",
+      "total": 64000,
+      "venue": "2026-12-26T19:30:00-06:00",
+      "reason": "$40.00 over budget",
+      "slack": 810
+    }
+  ],
+  "approvals": [
+    {
+      "key": "a09e21096bd348988ea764ae42503573",
+      "revision": 1,
+      "quote": {
+        "id": "A",
+        "legs": [
+          {
+            "mode": "air",
+            "origin": "BOS",
+            "destination": "CHI",
+            "depart": "2026-12-26T18:00-05:00",
+            "arrive": "2026-12-26T19:45-06:00"
+          }
+        ],
+        "fare_cents": 40000,
+        "fees_cents": 0,
+        "transfer_cents": 2000,
+        "transfer_minutes": 45,
+        "version": 1,
+        "seats": 1,
+        "expires": "2026-12-26T16:10:00-05:00",
+        "total": 42000,
+        "venue": "2026-12-26T20:30:00-06:00",
+        "reason": "",
+        "slack": 750
+      }
+    },
+    {
+      "key": "acfa37bce6c949b7a75a0e759524bb2d",
+      "revision": 1,
+      "quote": {
+        "id": "B",
+        "legs": [
+          {
+            "mode": "rail",
+            "origin": "BOS",
+            "destination": "HUB",
+            "depart": "2026-12-26T17:00-05:00",
+            "arrive": "2026-12-26T19:00-05:00"
+          },
+          {
+            "mode": "air",
+            "origin": "HUB",
+            "destination": "CHI",
+            "depart": "2026-12-26T20:30-05:00",
+            "arrive": "2026-12-26T22:15-06:00"
+          }
+        ],
+        "fare_cents": 49500,
+        "fees_cents": 0,
+        "transfer_cents": 2000,
+        "transfer_minutes": 45,
+        "version": 1,
+        "seats": 1,
+        "expires": "2026-12-26T16:10:00-05:00",
+        "total": 51500,
+        "venue": "2026-12-26T23:00:00-06:00",
+        "reason": "",
+        "slack": 600
+      }
+    }
+  ],
+  "covered": [
+    "rail",
+    "air",
+    "mixed"
+  ],
+  "missed": []
+}

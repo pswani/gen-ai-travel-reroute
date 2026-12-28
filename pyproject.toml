@@ -1,0 +1,15 @@
+[project]
+name="gen-ai-travel-reroute"
+version="1.0.0"
+requires-python=">=3.12,<3.14"
+dependencies=["langchain>=1.0","langchain-openai","langgraph","langgraph-checkpoint-sqlite","langsmith","fastapi","uvicorn","filelock","python-dotenv"]
+[dependency-groups]
+dev=["pytest","httpx","ruff","pytest-cov"]
+[tool.pytest.ini_options]
+pythonpath=["."]
+
+[tool.ruff]
+target-version="py312"
+line-length=100
+[tool.ruff.lint]
+select=["E4","E7","E9","F","I"]
